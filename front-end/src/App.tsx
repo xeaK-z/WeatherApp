@@ -1,8 +1,11 @@
 import { useState } from 'react'
+import LoginForm from './components/LoginForm'
 import './App.css'
 
+type User = { email : String}
 
 function App() {
+  const [user, setUser] = useState<User | null>(null)
   const [temp, setTemp] = useState(0)
   async function handleClick(){
     const response = await fetch('/api/weather?lat=2&lon=2')
@@ -19,6 +22,7 @@ function App() {
 
   return (
     <>
+      <LoginForm></LoginForm>
       <button onClick={handleClick}>
           getWeather
       </button>
