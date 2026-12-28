@@ -1,12 +1,16 @@
 import React, { useState } from "react"
 
-function LoginForm(){
+type LoginFormProps = {
+    onLogin: (user: { email : String}) => void 
+}
+
+function LoginForm({ onLogin }: LoginFormProps){
     const [email, setEmail] = useState('')
     const [password, setPassword] = useState('')
 
     function handleSubmit(e: React.SubmitEvent ){
         e.preventDefault()
-        console.log("test")
+        onLogin({email})
     }
 
     return(

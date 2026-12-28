@@ -5,6 +5,7 @@ import './App.css'
 type User = { email : String}
 
 function App() {
+
   const [user, setUser] = useState<User | null>(null)
   const [temp, setTemp] = useState(0)
   async function handleClick(){
@@ -22,11 +23,16 @@ function App() {
 
   return (
     <>
-      <LoginForm></LoginForm>
-      <button onClick={handleClick}>
+      {user ? ( <>
+        <p>Welcome {user.email}</p>
+        <button onClick={handleClick}>
           getWeather
-      </button>
-      {temp !== null && <p>Temperature: {temp} degrees </p>}
+        </button>
+        {temp !== null && <p>Temperature: {temp} degrees </p>}
+        
+        </>) : (
+            <LoginForm onLogin={setUser}></LoginForm>
+        )}
     </>
   )
 }
