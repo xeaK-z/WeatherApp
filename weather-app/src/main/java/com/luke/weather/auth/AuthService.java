@@ -22,4 +22,13 @@ public class AuthService {
         }
         return new LoginResponse(user.getId(), user.getEmail());
     }
+
+    public LoginResponse getUser(Long userId) {
+        User user = userRepository.findById(userId).orElse(null);
+        // TODO - add more conditions
+        if (user == null){
+            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED);
+        }
+        return new LoginResponse(user.getId(), user.getEmail());
+    }
 }
