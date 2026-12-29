@@ -8,9 +8,21 @@ function LoginForm({ onLogin }: LoginFormProps){
     const [email, setEmail] = useState('')
     const [password, setPassword] = useState('')
 
-    function handleSubmit(e: React.SubmitEvent ){
+    async function handleSubmit(e: React.SubmitEvent ){
         e.preventDefault()
-        onLogin({email})
+
+        const response = await fetch('/api/auth/login',{
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({email, password})
+        })
+
+        if(!response.ok){
+            console.error(response.status)
+            return
+        }
+        const data = await response.json()
+        onLogin({email: data.email})
     }
 
     return(
