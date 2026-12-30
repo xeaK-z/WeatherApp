@@ -1,9 +1,8 @@
 import { useEffect, useState } from 'react'
-import LoginForm from './components/LoginForm'
 import { Routes, Route, Link } from 'react-router'
 import './App.css'
-import RegisterForm from './components/RegisterForm'
 import LoginPage from './pages/LoginPage'
+import RegisterPage from './pages/RegisterPage'
 
 type User = { email : String}
 
@@ -44,8 +43,9 @@ function App() {
   return (
     <Routes>
       <Route path="/login" element={<LoginPage onLogin={setUser} />}/>
-      <Route path="/register" element={<RegisterForm />} />
+      <Route path="/register" element={<RegisterPage onRegister={setUser}/>} />
       <Route path="/" element={
+  
          <>
       {user ? ( <>
         <p>Welcome {user.email}</p>
@@ -57,7 +57,7 @@ function App() {
         </>) : ( <>
             <p> Login here : <Link to="/login">Login</Link></p>
             
-            <RegisterForm />
+           
             </>
         )}
     </>

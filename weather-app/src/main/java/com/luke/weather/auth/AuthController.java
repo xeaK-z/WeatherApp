@@ -18,6 +18,13 @@ public class AuthController {
         this.authService = authService;
     }
 
+    @PostMapping("api/auth/register")
+    public RegisterResponse register(@RequestBody RegisterRequest request, HttpSession session){
+        RegisterResponse user = authService.register(request);
+
+        return user;
+    }
+
     @PostMapping("/api/auth/login")
     public LoginResponse login(@RequestBody LoginRequest request, HttpSession session){
         LoginResponse user = authService.login(request);

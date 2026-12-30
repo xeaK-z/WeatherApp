@@ -1,5 +1,6 @@
 package com.luke.weather.auth;
 
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
@@ -30,5 +31,21 @@ public class AuthService {
             throw new ResponseStatusException(HttpStatus.UNAUTHORIZED);
         }
         return new LoginResponse(user.getId(), user.getEmail());
+    }
+
+    public RegisterResponse register(RegisterRequest request){
+        if (userRepository.existsByEmail(request.email())){
+            throw new ResponseStatusException(HttpStatus.CONFLICT);
+        }
+        User user = new User(request.email(), request.password());
+        try{
+            user = userRepository.save(user);
+            return new RegisterResponse(user.getId(), user.getEmail());
+        }
+        catch (DataIntegrityViolationException e){
+            throw new ResponseStatusException(HttpStatus.CONFLICT);
+        }
+
+
     }
 }
