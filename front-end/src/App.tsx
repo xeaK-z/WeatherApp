@@ -1,6 +1,9 @@
 import { useEffect, useState } from 'react'
 import LoginForm from './components/LoginForm'
+import { Routes, Route, Link } from 'react-router'
 import './App.css'
+import RegisterForm from './components/RegisterForm'
+import LoginPage from './pages/LoginPage'
 
 type User = { email : String}
 
@@ -38,9 +41,12 @@ function App() {
     setTemp(data.current.temperature_2m)
   }
 
-
   return (
-    <>
+    <Routes>
+      <Route path="/login" element={<LoginPage onLogin={setUser} />}/>
+      <Route path="/register" element={<RegisterForm />} />
+      <Route path="/" element={
+         <>
       {user ? ( <>
         <p>Welcome {user.email}</p>
         <button onClick={handleClick}>
@@ -48,10 +54,15 @@ function App() {
         </button>
         {temp !== null && <p>Temperature: {temp} degrees </p>}
         
-        </>) : (
-            <LoginForm onLogin={setUser}></LoginForm>
+        </>) : ( <>
+            <p> Login here : <Link to="/login">Login</Link></p>
+            
+            <RegisterForm />
+            </>
         )}
     </>
+      }/>
+    </Routes>
   )
 }
 
